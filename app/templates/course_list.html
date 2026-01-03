@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Available Courses</h2>
+
+{% if courses %}
+    <div class="row">
+        {% for course in courses %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="/courses/{{ course.id }}" class="text-decoration-none">
+                                {{ course.title }}
+                            </a>
+                        </h5>
+                        <p class="card-text">{{ course.description[:100] }}...</p>
+                        <small class="text-muted">
+                            Duration: {{ course.duration }} | Level: {{ course.level }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <p>No courses available.</p>
+    </div>
+{% endif %}
+{% endblock %}
